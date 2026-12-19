@@ -86,7 +86,8 @@ jobs:
   # PostgreSQL service container instead of spinning one up per job.
   integration:
     name: Migrations & E2E Tests
-    runs-on: ubuntu-latest
+    # Pinned: Playwright's Chromium does not support ubuntu-latest (26.04) yet.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     services:
