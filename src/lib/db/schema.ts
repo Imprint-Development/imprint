@@ -285,3 +285,18 @@ export const aiReports = pgTable("ai_reports", {
   systemPrompt: text("system_prompt").notNull(),
   createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
 });
+
+/**
+ * Personal API tokens used by AI assistants to access the MCP endpoint
+ * (/api/mcp). Only the SHA-256 hash of the token is stored.
+ */
+export const apiTokens = pgTable("api_tokens", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id")
+    .references(() => users.id, { onDelete: "cascade" })
+    .notNull(),
+  name: text("name").notNull(),
+  tokenHash: text("token_hash").unique().notNull(),
+  lastUsedAt: timestamp("last_used_at", { mode: "date" }),
+  createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+});

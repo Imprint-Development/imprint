@@ -29,6 +29,7 @@ import FlagRounded from "@mui/icons-material/FlagRounded";
 import AdminPanelSettingsRounded from "@mui/icons-material/AdminPanelSettingsRounded";
 import BugReportRounded from "@mui/icons-material/BugReportRounded";
 import SchoolOutlined from "@mui/icons-material/SchoolOutlined";
+import SmartToyRounded from "@mui/icons-material/SmartToyRounded";
 import ColorModeIconDropdown from "@/components/ColorModeIconDropdown";
 import { useCourse } from "./CourseProvider";
 import type { CourseOption } from "./CourseProvider";
@@ -169,6 +170,7 @@ const mainNavItems: NavItem[] = [
 
 const secondaryNavItems: NavItem[] = [
   { label: "Course management", href: "/courses", icon: <SchoolRounded /> },
+  { label: "AI access", href: "/account", icon: <SmartToyRounded /> },
 ];
 
 // ── MenuContent — mirrors template MenuContent ──────────────────────────────

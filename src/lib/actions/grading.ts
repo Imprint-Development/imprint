@@ -10,8 +10,9 @@ import {
 } from "@/lib/db/schema";
 import type { GradingConfig } from "@/lib/db/schema";
 import { auth } from "@/lib/auth";
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { upsertGrade } from "@/lib/grades";
 
 export interface GradeEntry {
   studentId: string;
@@ -31,18 +32,10 @@ export async function saveGrade(formData: FormData) {
   const notes = (formData.get("notes") as string) || null;
   const gradedBy = session.user.id;
 
-  await db
-    .insert(grades)
-    .values({ studentId, categoryId, checkpointId, points, notes, gradedBy })
-    .onConflictDoUpdate({
-      target: checkpointId
-        ? [grades.studentId, grades.categoryId, grades.checkpointId]
-        : [grades.studentId, grades.categoryId],
-      targetWhere: checkpointId
-        ? sql`checkpoint_id IS NOT NULL`
-        : sql`checkpoint_id IS NULL`,
-      set: { points, notes, gradedBy },
-    });
+  await upsertGrade(
+    { studentId, categoryId, checkpointId, points, notes },
+    gradedBy
+  );
 
   revalidatePath(`/courses`); // grading index fallback
 }
@@ -57,24 +50,7 @@ export async function saveGrades(
   const gradedBy = session.user.id;
 
   for (const entry of entries) {
-    await db
-      .insert(grades)
-      .values({
-        studentId: entry.studentId,
-        categoryId: entry.categoryId,
-        checkpointId: entry.checkpointId,
-        points: entry.points,
-        gradedBy,
-      })
-      .onConflictDoUpdate({
-        target: entry.checkpointId
-          ? [grades.studentId, grades.categoryId, grades.checkpointId]
-          : [grades.studentId, grades.categoryId],
-        targetWhere: entry.checkpointId
-          ? sql`checkpoint_id IS NOT NULL`
-          : sql`checkpoint_id IS NULL`,
-        set: { points: entry.points, gradedBy },
-      });
+    await upsertGrade(entry, gradedBy);
   }
 
   revalidatePath(`/courses/${courseId}/grading`);
