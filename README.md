@@ -48,3 +48,17 @@ The app is now available at [http://localhost:3000](http://localhost:3000). Data
 > **Note:** `DATABASE_URL` and `REDIS_URL` are pre-configured in `docker-compose.yml` to point at the bundled postgres and redis services. Only the three variables in the table above need to be set in your `.env` file.
 
 For local development see [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## AI access (MCP)
+
+Imprint serves a [Model Context Protocol](https://modelcontextprotocol.io) endpoint at `/api/mcp`, so AI assistants such as Claude can read and update your courses. Access is scoped to the courses you collaborate on, and changes are recorded as the token owner.
+
+1. Open **AI access** in the sidebar and create a token. It is shown only once.
+2. Add the server to your assistant, e.g. for Claude Code:
+
+   ```bash
+   claude mcp add --transport http imprint https://your-imprint-host/api/mcp \
+     --header "Authorization: Bearer imp_..."
+   ```
+
+Read tools: `list_courses`, `get_course`, `get_checkpoint_analysis`, `get_ai_reports`, `get_grades`. Write tools: `create_checkpoint`, `trigger_analysis`, `save_grades` (validated against the course's grading config, like the grading UI). Revoke a token on the same page to cut off access immediately.

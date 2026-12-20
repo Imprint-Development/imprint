@@ -5,5 +5,6 @@ export const config = {
     "/checkpoints/:path*",
     "/grading/:path*",
     "/dashboard/:path*",
+    "/account/:path*",
   ],
 };

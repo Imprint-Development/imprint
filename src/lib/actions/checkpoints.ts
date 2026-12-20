@@ -13,6 +13,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { analysisQueue } from "@/lib/queue";
 import { ALL_PIPELINE_IDS } from "@/lib/analysis/pipelines/registry";
+import { startCheckpointAnalysis } from "@/lib/analysis/trigger";
 
 export async function createCheckpoint(courseId: string, formData: FormData) {
   const session = await auth();
@@ -44,18 +45,7 @@ export async function triggerAnalysis(
   const selected = formData.getAll("pipeline") as string[];
   const enabledPipelines = selected.length > 0 ? selected : ALL_PIPELINE_IDS;
 
-  // Clear any previous logs for this checkpoint
-  await db
-    .delete(checkpointLogs)
-    .where(eq(checkpointLogs.checkpointId, checkpointId));
-
-  await db
-    .update(checkpoints)
-    .set({ status: "analyzing", enabledPipelines })
-    .where(eq(checkpoints.id, checkpointId));
-
-  // Enqueue the analysis job — the worker will update status when done
-  await analysisQueue.add("analyze", { checkpointId, courseId });
+  await startCheckpointAnalysis(checkpointId, courseId, enabledPipelines);
 
   revalidatePath(`/courses/${courseId}/checkpoints/${checkpointId}`);
 }
