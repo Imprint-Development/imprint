@@ -6,5 +6,5 @@ export default async function EditCoursePage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
-  redirect(`/courses/${courseId}?tab=settings`);
+  redirect(`/courses/${courseId}/settings`);
 }
