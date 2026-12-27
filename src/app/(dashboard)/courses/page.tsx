@@ -42,14 +42,14 @@ export default async function CoursesPage() {
       >
         <Typography variant="h5">Courses</Typography>
         <ButtonLink href="/courses/new" startIcon={<AddRounded />}>
-          Create Course
+          Create course
         </ButtonLink>
       </Stack>
 
       {sorted.length === 0 ? (
         <Stack sx={{ alignItems: "center", py: 8 }} spacing={2}>
           <Typography variant="body1" color="text.secondary">
-            No courses yet.
+            No courses yet
           </Typography>
           <ButtonLink href="/courses/new" startIcon={<AddRounded />}>
             Create your first course
@@ -62,8 +62,8 @@ export default async function CoursesPage() {
           <Table size="small">
             <TableHead>
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Name</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Semester</TableCell>
+                <TableCell>Name</TableCell>
+                <TableCell>Semester</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>

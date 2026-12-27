@@ -48,12 +48,12 @@ export default async function NewGroupPage({
       <PageBreadcrumbs
         items={[
           { label: "Groups", href: `/courses/${courseId}/groups` },
-          { label: "New Group" },
+          { label: "New group" },
         ]}
       />
 
       <Typography variant="h5" sx={{ mb: 3 }}>
-        Create Group
+        Create group
       </Typography>
 
       <Card variant="outlined">
@@ -61,7 +61,7 @@ export default async function NewGroupPage({
           <form action={createGroupWithId}>
             <Stack spacing={2}>
               <FormControl required>
-                <FormLabel>Group Name</FormLabel>
+                <FormLabel>Group name</FormLabel>
                 <TextField
                   name="name"
                   placeholder="e.g. Team Alpha"
@@ -70,7 +70,7 @@ export default async function NewGroupPage({
                 />
               </FormControl>
               <Button type="submit" variant="contained">
-                Create Group
+                Create group
               </Button>
             </Stack>
           </form>

@@ -123,7 +123,7 @@ export default function ImportClient({ courseId }: ImportClientProps) {
       <Card variant="outlined">
         <CardContent>
           <Typography variant="h6" sx={{ mb: 2 }}>
-            Import Students from CSV
+            Import students from CSV
           </Typography>
           <Typography variant="body2" sx={{ mb: 2 }}>
             Upload a CSV file with columns: Nachname, Vorname, ID-Nummer,
@@ -229,8 +229,8 @@ export default function ImportClient({ courseId }: ImportClientProps) {
                 <TableHead>
                   <TableRow>
                     <TableCell>Group</TableCell>
-                    <TableCell>First Name</TableCell>
-                    <TableCell>Last Name</TableCell>
+                    <TableCell>First name</TableCell>
+                    <TableCell>Last name</TableCell>
                     <TableCell>Email</TableCell>
                   </TableRow>
                 </TableHead>

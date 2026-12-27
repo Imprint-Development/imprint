@@ -91,28 +91,36 @@ function CourseSelectContent() {
       inputProps={{ "aria-label": "Select course" }}
       renderValue={() =>
         selectedCourse ? (
-          <Stack direction="row" sx={{ alignItems: "center", gap: 1 }}>
+          <Stack
+            direction="row"
+            sx={{ alignItems: "center", gap: 1, minWidth: 0 }}
+          >
             <Avatar alt={selectedCourse.name} sx={{ width: 24, height: 24 }}>
-              <SchoolOutlined sx={{ fontSize: "0.85rem" }} />
+              <SchoolOutlined sx={{ fontSize: "0.875rem" }} />
             </Avatar>
             <ListItemText
               primary={selectedCourse.name}
               secondary={selectedCourse.semester}
+              sx={{ minWidth: 0 }}
+              slotProps={{
+                primary: { noWrap: true },
+                secondary: { noWrap: true },
+              }}
             />
           </Stack>
         ) : (
-          <em>Select course…</em>
+          <Typography variant="body2" color="text.secondary">
+            Select course
+          </Typography>
         )
       }
       fullWidth
       sx={{
         maxHeight: 56,
-        width: 215,
         "&.MuiList-root": { p: "8px" },
         [`& .${selectClasses.select}`]: {
           display: "flex",
           alignItems: "center",
-          gap: "2px",
           pl: 1,
         },
       }}
@@ -285,10 +293,10 @@ function UserFooter({
       <MuiAvatar
         sizes="small"
         sx={{
-          width: 36,
-          height: 36,
+          width: 32,
+          height: 32,
           fontSize: "0.75rem",
-          fontWeight: 700,
+          fontWeight: 500,
           bgcolor: "primary.main",
           color: "primary.contrastText",
         }}
@@ -303,7 +311,11 @@ function UserFooter({
         >
           {user.name}
         </Typography>
-        <Typography variant="caption" sx={{ color: "text.secondary" }} noWrap>
+        <Typography
+          variant="caption"
+          sx={{ display: "block", color: "text.secondary" }}
+          noWrap
+        >
           {user.email}
         </Typography>
       </Box>
@@ -370,7 +382,7 @@ function SidebarContent({
           sx={{
             display: "block",
             textAlign: "center",
-            py: 0.75,
+            py: 1,
             color: "text.disabled",
             borderTop: "1px solid",
             borderColor: "divider",

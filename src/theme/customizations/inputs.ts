@@ -11,7 +11,8 @@ export const inputsCustomizations: Components<Theme> = {
     styleOverrides: {
       root: ({ theme }) => ({
         boxSizing: "border-box",
-        transition: "all 100ms ease-in",
+        transition:
+          "background-color 100ms ease-in, border-color 100ms ease-in, color 100ms ease-in, box-shadow 100ms ease-in",
         "&:focus-visible": {
           outline: `3px solid ${alpha(theme.palette.primary.main, 0.5)}`,
           outlineOffset: "2px",
@@ -143,7 +144,7 @@ export const inputsCustomizations: Components<Theme> = {
         [`& .${toggleButtonGroupClasses.selected}`]: { color: brand[500] },
         ...theme.applyStyles("dark", {
           [`& .${toggleButtonGroupClasses.selected}`]: { color: "#fff" },
-          boxShadow: `0 4px 16px ${alpha(brand[700], 0.5)}`,
+          boxShadow: "none",
         }),
       }),
     },
@@ -177,7 +178,7 @@ export const inputsCustomizations: Components<Theme> = {
         borderRadius: (theme.vars || theme).shape.borderRadius,
         border: `1px solid ${(theme.vars || theme).palette.divider}`,
         backgroundColor: (theme.vars || theme).palette.background.default,
-        transition: "border 120ms ease-in",
+        transition: "border-color 120ms ease-in",
         "&:hover": { borderColor: gray[400] },
         [`&.${outlinedInputClasses.focused}`]: {
           outline: `3px solid ${alpha(brand[500], 0.5)}`,

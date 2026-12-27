@@ -273,7 +273,7 @@ export default function AiReportsSection({
     <Box>
       {/* Header row */}
       <Stack direction="row" sx={{ alignItems: "center", mb: 2 }} spacing={2}>
-        <Typography variant="h6">AI Analysis</Typography>
+        <Typography variant="h6">AI analysis</Typography>
         <Chip
           size="small"
           label={`${groupSummaries.length > 0 ? "Group summary" : "No group summary"} · ${byStudent.size} student${byStudent.size !== 1 ? "s" : ""}`}
@@ -291,7 +291,7 @@ export default function AiReportsSection({
       >
         <Tab
           value="__group__"
-          label="Group Summary"
+          label="Group summary"
           icon={<GroupsIcon fontSize="small" />}
           iconPosition="start"
         />

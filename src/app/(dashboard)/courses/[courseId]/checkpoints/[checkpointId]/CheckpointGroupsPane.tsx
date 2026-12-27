@@ -121,7 +121,7 @@ function WarningsModal({
       <DialogContent dividers>
         {warnLogs.length === 0 ? (
           <Typography variant="body2" color="text.secondary">
-            No warnings.
+            No warnings
           </Typography>
         ) : (
           <Stack spacing={2}>
@@ -130,9 +130,7 @@ function WarningsModal({
                 <Typography
                   variant="caption"
                   sx={{
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: 0.5,
+                    fontWeight: 500,
                     color: "text.secondary",
                     display: "block",
                     mb: 0.75,
@@ -246,7 +244,7 @@ function GroupSelectContent({
 
 const GROUP_TABS = [
   { label: "Overview", value: "overview" },
-  { label: "AI Analysis", value: "ai-analysis" },
+  { label: "AI analysis", value: "ai-analysis" },
   { label: "Logs", value: "logs" },
 ];
 
@@ -364,7 +362,7 @@ export default function CheckpointGroupsPane({
             <>
               {selected.analysisRows.length === 0 ? (
                 <Typography variant="body2" color="text.secondary">
-                  No analysis data found for this group.
+                  No analysis data found for this group
                 </Typography>
               ) : (
                 <GroupAnalysisClient
@@ -400,7 +398,7 @@ export default function CheckpointGroupsPane({
         </>
       ) : (
         <Typography variant="body2" color="text.secondary">
-          No groups found.
+          No groups found
         </Typography>
       )}
 

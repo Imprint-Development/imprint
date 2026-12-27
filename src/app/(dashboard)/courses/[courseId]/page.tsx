@@ -71,7 +71,7 @@ const TABS = [
   { label: "Checkpoints", value: "checkpoints" },
   { label: "Grading", value: "grading" },
   { label: "Collaborators", value: "collaborators" },
-  { label: "AI Analysis", value: "ai-analysis" },
+  { label: "AI analysis", value: "ai-analysis" },
   { label: "Settings", value: "settings" },
 ];
 
@@ -187,7 +187,7 @@ export default async function CourseDetailPage({
               mb: 2,
             }}
           >
-            <Typography variant="h6">Student Groups</Typography>
+            <Typography variant="h6">Student groups</Typography>
             <Stack direction="row" spacing={1}>
               <ImportCsvButton courseId={courseId} />
               <ButtonLink
@@ -195,13 +195,13 @@ export default async function CourseDetailPage({
                 size="small"
                 startIcon={<AddRounded />}
               >
-                Add Group
+                Add group
               </ButtonLink>
             </Stack>
           </Stack>
           {groupsWithCounts.length === 0 ? (
             <Typography variant="body2" color="text.secondary">
-              No groups yet.
+              No groups yet
             </Typography>
           ) : (
             <TableContainer
@@ -267,12 +267,12 @@ export default async function CourseDetailPage({
               size="small"
               startIcon={<AddRounded />}
             >
-              Create Checkpoint
+              Create checkpoint
             </ButtonLink>
           </Stack>
           {courseCheckpoints.length === 0 ? (
             <Typography variant="body2" color="text.secondary">
-              No checkpoints yet.
+              No checkpoints yet
             </Typography>
           ) : (
             <CheckpointTable
@@ -291,7 +291,7 @@ export default async function CourseDetailPage({
           <Card variant="outlined" sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 1 }}>
-                Grading Categories
+                Grading categories
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                 Define point categories. Standalone categories apply once per
@@ -327,7 +327,7 @@ export default async function CourseDetailPage({
                       <TableHead>
                         <TableRow>
                           <TableCell>Name</TableCell>
-                          <TableCell sx={{ width: 100 }}>Max Pts</TableCell>
+                          <TableCell sx={{ width: 100 }}>Max pts</TableCell>
                           <TableCell>Scope</TableCell>
                           <TableCell sx={{ width: 148 }} />
                         </TableRow>
@@ -464,7 +464,7 @@ export default async function CourseDetailPage({
                     sx={{ alignItems: "flex-end" }}
                   >
                     <FormControl sx={{ flex: 1 }}>
-                      <FormLabel>Category Name</FormLabel>
+                      <FormLabel>Category name</FormLabel>
                       <TextField
                         name="name"
                         placeholder="e.g. Code Quality"
@@ -473,7 +473,7 @@ export default async function CourseDetailPage({
                       />
                     </FormControl>
                     <FormControl sx={{ width: 120 }}>
-                      <FormLabel>Max Points</FormLabel>
+                      <FormLabel>Max points</FormLabel>
                       <TextField
                         name="maxPoints"
                         type="number"
@@ -512,7 +512,7 @@ export default async function CourseDetailPage({
           <Card variant="outlined" sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 1 }}>
-                Grade Thresholds
+                Grade thresholds
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                 Map percentage ranges to letter grades or labels. The highest
@@ -622,7 +622,7 @@ export default async function CourseDetailPage({
               <Card variant="outlined" sx={{ mb: 3 }}>
                 <CardContent>
                   <Typography variant="h6" sx={{ mb: 1 }}>
-                    Checkpoint Max Point Overrides
+                    Checkpoint max point overrides
                   </Typography>
                   <Typography
                     variant="body2"
@@ -645,11 +645,9 @@ export default async function CourseDetailPage({
                     <Table size="small">
                       <TableHead>
                         <TableRow>
-                          <TableCell sx={{ fontWeight: 700 }}>
-                            Checkpoint
-                          </TableCell>
+                          <TableCell>Checkpoint</TableCell>
                           {perCheckpointCategories.map((cat) => (
-                            <TableCell key={cat.id} sx={{ fontWeight: 700 }}>
+                            <TableCell key={cat.id}>
                               {cat.name}
                               <Typography
                                 component="span"
@@ -663,7 +661,7 @@ export default async function CourseDetailPage({
                               </Typography>
                             </TableCell>
                           ))}
-                          <TableCell sx={{ fontWeight: 700 }}>
+                          <TableCell>
                             Ungraded
                             <Typography
                               component="span"
@@ -849,12 +847,12 @@ export default async function CourseDetailPage({
           <Card variant="outlined" sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 2 }}>
-                Course Details
+                Course details
               </Typography>
               <form action={updateCourseWithId}>
                 <Stack spacing={2}>
                   <FormControl required>
-                    <FormLabel>Course Name</FormLabel>
+                    <FormLabel>Course name</FormLabel>
                     <TextField
                       name="name"
                       defaultValue={course.name}
@@ -876,7 +874,7 @@ export default async function CourseDetailPage({
                     variant="contained"
                     sx={{ alignSelf: "flex-start" }}
                   >
-                    Save Changes
+                    Save changes
                   </Button>
                 </Stack>
               </form>
@@ -886,7 +884,7 @@ export default async function CourseDetailPage({
           <Card variant="outlined" sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 1 }}>
-                Ignored Git Emails
+                Ignored Git emails
               </Typography>
               <Typography variant="body2" sx={{ mb: 2 }}>
                 Commits from these git identities will not appear as
@@ -939,7 +937,7 @@ export default async function CourseDetailPage({
           <Card variant="outlined" sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 1 }}>
-                Ignored GitHub Usernames
+                Ignored GitHub usernames
               </Typography>
               <Typography variant="body2" sx={{ mb: 2 }}>
                 Pull request activity from these GitHub accounts will be
@@ -999,16 +997,16 @@ export default async function CourseDetailPage({
           <Card variant="outlined" sx={{ borderColor: "error.main" }}>
             <CardContent>
               <Typography variant="h6" color="error" sx={{ mb: 1 }}>
-                Danger Zone
+                Danger zone
               </Typography>
               <Typography variant="body2" sx={{ mb: 2 }}>
-                Deleting a course is permanent and cannot be undone.
+                Deleting a course is permanent and cannot be undone
               </Typography>
               <ConfirmDeleteButton
-                title="Delete Course"
+                title="Delete course"
                 description={`Are you sure you want to delete "${course.name}"? This action cannot be undone.`}
                 action={deleteCourseWithId}
-                buttonLabel="Delete Course"
+                buttonLabel="Delete course"
               />
             </CardContent>
           </Card>

@@ -391,21 +391,21 @@ export default async function CheckpointDetailPage({
             <CardContent>
               <Stack spacing={1}>
                 <Typography variant="body2">
-                  <strong>Git Ref:</strong>{" "}
+                  <strong>Git ref:</strong>{" "}
                   <Typography component="span" sx={{ fontFamily: "monospace" }}>
                     {checkpoint.gitRef || "—"}
                   </Typography>
                 </Typography>
                 <Typography variant="body2">
-                  <strong>Start Date:</strong>{" "}
+                  <strong>Start date:</strong>{" "}
                   {checkpoint.startDate?.toLocaleString() ?? "—"}
                 </Typography>
                 <Typography variant="body2">
-                  <strong>End Date:</strong>{" "}
+                  <strong>End date:</strong>{" "}
                   {checkpoint.endDate?.toLocaleString() ?? "—"}
                 </Typography>
                 <Typography variant="body2">
-                  <strong>Last Run:</strong>{" "}
+                  <strong>Last run:</strong>{" "}
                   {lastRunAt ? lastRunAt.toLocaleString() : "—"}
                 </Typography>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -493,16 +493,16 @@ export default async function CheckpointDetailPage({
           <Card variant="outlined" sx={{ borderColor: "error.main" }}>
             <CardContent>
               <Typography variant="h6" color="error" sx={{ mb: 1 }}>
-                Danger Zone
+                Danger zone
               </Typography>
               <Typography variant="body2" sx={{ mb: 2 }}>
-                Deleting a checkpoint is irreversible.
+                Deleting a checkpoint is irreversible
               </Typography>
               <ConfirmDeleteButton
-                title="Delete Checkpoint"
+                title="Delete checkpoint"
                 description={`Are you sure you want to delete "${checkpoint.name}"? This action cannot be undone.`}
                 action={deleteCheckpointWithIds}
-                buttonLabel="Delete Checkpoint"
+                buttonLabel="Delete checkpoint"
               />
             </CardContent>
           </Card>

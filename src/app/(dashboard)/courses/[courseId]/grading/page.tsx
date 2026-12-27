@@ -116,7 +116,7 @@ export default async function CourseGradingPage({
         </Alert>
       ) : !hasStudents ? (
         <Alert severity="info">
-          Add groups and students to this course before grading.
+          Add groups and students to this course before grading
         </Alert>
       ) : (
         <GradingClient

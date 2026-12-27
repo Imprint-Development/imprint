@@ -75,7 +75,7 @@ export default async function GroupsPage({
           mb: 3,
         }}
       >
-        <Typography variant="h5">Student Groups</Typography>
+        <Typography variant="h5">Student groups</Typography>
         <Stack direction="row" spacing={1}>
           <ImportCsvButton courseId={courseId} />
           <ButtonLink
@@ -83,7 +83,7 @@ export default async function GroupsPage({
             size="small"
             startIcon={<AddRounded />}
           >
-            Add Group
+            Add group
           </ButtonLink>
         </Stack>
       </Stack>

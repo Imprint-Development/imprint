@@ -30,12 +30,12 @@ export default async function DashboardIndexPage() {
   return (
     <Box sx={{ p: { xs: 2, md: 3 } }}>
       <Typography variant="h5" sx={{ mb: 0.5 }}>
-        Welcome back, {session.user.name ?? "User"}
+        Courses
       </Typography>
       <Typography variant="body2" sx={{ mb: 4, color: "text.secondary" }}>
         {userCourses.length > 0
-          ? "Select a course to view its dashboard."
-          : "No courses yet."}
+          ? "Select a course to view its dashboard"
+          : "No courses yet"}
       </Typography>
 
       {userCourses.length === 0 ? (

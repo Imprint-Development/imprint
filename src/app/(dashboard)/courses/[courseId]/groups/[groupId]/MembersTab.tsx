@@ -114,10 +114,10 @@ export default function MembersTab({
           <Table size="small">
             <TableHead>
               <TableRow>
-                <TableCell>Display Name</TableCell>
+                <TableCell>Display name</TableCell>
                 <TableCell>Email</TableCell>
                 <TableCell>GitHub Username</TableCell>
-                {isEdit && <TableCell>Git Email Aliases</TableCell>}
+                {isEdit && <TableCell>Git email aliases</TableCell>}
                 {isEdit && <TableCell sx={{ width: 60 }} />}
               </TableRow>
             </TableHead>
@@ -283,7 +283,7 @@ export default function MembersTab({
                 sx={{ flex: 1 }}
               />
               <Button type="submit" size="small" variant="contained">
-                Add Student
+                Add student
               </Button>
             </Stack>
           </form>

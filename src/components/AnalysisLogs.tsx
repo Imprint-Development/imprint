@@ -220,7 +220,7 @@ export default function AnalysisLogs({
       {/* Log header */}
       <Stack direction="row" spacing={1} sx={{ mb: 1, alignItems: "center" }}>
         <Typography variant="subtitle2" sx={{ color: "text.secondary" }}>
-          Analysis Logs
+          Analysis logs
         </Typography>
         {(status === "analyzing" || fetching) && <CircularProgress size={14} />}
       </Stack>
@@ -254,7 +254,7 @@ export default function AnalysisLogs({
         )}
         {!fetching && displayLogs.length === 0 && status !== "analyzing" && (
           <Typography variant="caption" sx={{ color: "grey.500" }}>
-            No logs available for this selection.
+            No logs available for this selection
           </Typography>
         )}
         {displayLogs.map((entry) => {

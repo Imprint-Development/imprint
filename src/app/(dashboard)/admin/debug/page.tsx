@@ -52,7 +52,7 @@ export default async function AdminDebugPage() {
       <Typography variant="body2" sx={{ mb: 2, color: "text.secondary" }}>
         Manually trigger a pipeline run against any checkpoint. Jobs are
         enqueued into the normal worker queue — check the{" "}
-        <strong>Worker Runs</strong> tab on the Admin page to monitor progress.
+        <strong>Worker runs</strong> tab on the Admin page to monitor progress.
       </Typography>
 
       <Alert severity="warning" sx={{ mb: 3 }}>

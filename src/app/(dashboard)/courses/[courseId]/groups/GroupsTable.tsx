@@ -114,7 +114,7 @@ function CollapsibleRow({
               </Typography>
               {group.students.length === 0 ? (
                 <Typography variant="body2" color="text.secondary">
-                  No members yet.
+                  No members yet
                 </Typography>
               ) : (
                 <Stack
@@ -141,7 +141,7 @@ function CollapsibleRow({
               </Typography>
               {group.repos.length === 0 ? (
                 <Typography variant="body2" color="text.secondary">
-                  No repositories yet.
+                  No repositories yet
                 </Typography>
               ) : (
                 <Stack spacing={0.5}>
