@@ -44,9 +44,9 @@ export default async function AccountPage() {
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
         AI assistants such as Claude can read your courses, groups, checkpoint
         metrics, AI reports and grades, create checkpoints, start analyses and
-        save grades through the MCP endpoint <code>{mcpUrl}</code>. Access is
-        limited to courses you collaborate on, and changes are recorded as
-        yours.
+        save grades, and configure repositories, Git identities and grading
+        through the MCP endpoint <code>{mcpUrl}</code>. Access is limited to
+        courses you collaborate on, and changes are recorded as yours.
       </Typography>
 
       <Card variant="outlined" sx={{ mb: 3 }}>

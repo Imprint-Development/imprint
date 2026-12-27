@@ -12,11 +12,24 @@ import {
   studentGroups,
   students,
 } from "@/lib/db/schema";
+import type { GradingConfig } from "@/lib/db/schema";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { ALL_PIPELINE_IDS } from "@/lib/analysis/pipelines/registry";
 import { startCheckpointAnalysis } from "@/lib/analysis/trigger";
 import { upsertGrade, validateGradeEntries } from "@/lib/grades";
+import {
+  addRepository,
+  getCourseCheckpointIds,
+  getGradingConfig,
+  pruneStaleGradingReferences,
+  removeRepository,
+  setGradingConfig,
+  setIgnoredGitEmails,
+  setStudentGitEmails,
+  updateRepository,
+  validateGradingConfig,
+} from "@/lib/course-setup";
 
 function json(data: unknown) {
   return {
@@ -54,6 +67,66 @@ async function accessibleCheckpoint(userId: string, checkpointId: string) {
 }
 
 const NOT_FOUND = "Not found or you do not have access to it.";
+
+// Repository URLs are passed to `git clone` on the server, so only allow
+// https remotes (no file://, ext:: or local paths).
+const repositoryUrl = z
+  .string()
+  .trim()
+  .url()
+  .refine((u) => new URL(u).protocol === "https:", {
+    message: "Only https:// repository URLs are supported.",
+  });
+
+const gitEmails = z
+  .array(
+    z
+      .string()
+      .trim()
+      .max(320)
+      .regex(/^[^\s@]+@[^\s@]+$/, "Not an email address.")
+  )
+  .max(100);
+
+const gradingConfigPatch = {
+  categories: z
+    .array(
+      z.object({
+        id: z.string().min(1).optional(),
+        name: z.string().trim().min(1),
+        maxPoints: z.number().min(0),
+        perCheckpoint: z.boolean(),
+      })
+    )
+    .optional()
+    .describe(
+      "Replaces all categories, in display order. Omit id to create a category; keep ids to preserve existing grades."
+    ),
+  gradeThresholds: z
+    .array(
+      z.object({
+        grade: z.string().trim().min(1),
+        minPercentage: z.number().min(0).max(100),
+      })
+    )
+    .optional()
+    .describe("Replaces all grade thresholds."),
+  checkpointOverrides: z
+    .record(
+      z.string().uuid(),
+      z.record(z.string(), z.object({ maxPoints: z.number().min(0) }))
+    )
+    .optional()
+    .describe(
+      "Replaces all overrides: checkpointId -> categoryId -> { maxPoints } for per-checkpoint categories."
+    ),
+  ungradedCheckpoints: z
+    .array(z.string().uuid())
+    .optional()
+    .describe(
+      "Replaces the list of checkpoint IDs excluded from grading and totals."
+    ),
+};
 const readOnly = { readOnlyHint: true, openWorldHint: false };
 const write = { readOnlyHint: false, openWorldHint: false };
 
@@ -100,6 +173,8 @@ export function createImprintMcpServer(userId: string) {
           name: courses.name,
           semester: courses.semester,
           gradingConfig: courses.gradingConfig,
+          ignoredGitEmails: courses.ignoredGitEmails,
+          ignoredGithubUsernames: courses.ignoredGithubUsernames,
         })
         .from(courses)
         .where(eq(courses.id, courseId));
@@ -388,6 +463,162 @@ export function createImprintMcpServer(userId: string) {
 
       revalidatePath(`/courses/${courseId}/grading`);
       return json({ saved: entries.length });
+    }
+  );
+
+  server.registerTool(
+    "add_repository",
+    {
+      description:
+        "Add a Git repository (https URL) to a student group. Analyses clone it.",
+      inputSchema: {
+        courseId: z.string().uuid(),
+        groupId: z.string().uuid(),
+        url: repositoryUrl,
+      },
+      annotations: { ...write, destructiveHint: false },
+    },
+    async ({ courseId, groupId, url }) => {
+      if (!(await hasCourseAccess(userId, courseId)))
+        return toolError(NOT_FOUND);
+      const repository = await addRepository(courseId, groupId, url);
+      if (!repository) return toolError(NOT_FOUND);
+
+      revalidatePath(`/courses/${courseId}`);
+      return json(repository);
+    }
+  );
+
+  server.registerTool(
+    "update_repository",
+    {
+      description: "Change the URL of a group's repository.",
+      inputSchema: {
+        courseId: z.string().uuid(),
+        repositoryId: z.string().uuid(),
+        url: repositoryUrl,
+      },
+      annotations: { ...write, destructiveHint: true, idempotentHint: true },
+    },
+    async ({ courseId, repositoryId, url }) => {
+      if (!(await hasCourseAccess(userId, courseId)))
+        return toolError(NOT_FOUND);
+      const repository = await updateRepository(courseId, repositoryId, url);
+      if (!repository) return toolError(NOT_FOUND);
+
+      revalidatePath(`/courses/${courseId}`);
+      return json(repository);
+    }
+  );
+
+  server.registerTool(
+    "remove_repository",
+    {
+      description:
+        "Remove a repository from its group. Also deletes its analysis results.",
+      inputSchema: {
+        courseId: z.string().uuid(),
+        repositoryId: z.string().uuid(),
+      },
+      annotations: { ...write, destructiveHint: true, idempotentHint: true },
+    },
+    async ({ courseId, repositoryId }) => {
+      if (!(await hasCourseAccess(userId, courseId)))
+        return toolError(NOT_FOUND);
+      if (!(await removeRepository(courseId, repositoryId)))
+        return toolError(NOT_FOUND);
+
+      revalidatePath(`/courses/${courseId}`);
+      return json({ removed: repositoryId });
+    }
+  );
+
+  server.registerTool(
+    "set_student_git_emails",
+    {
+      description:
+        "Replace the Git commit emails attributed to a student (current list: get_course). Emails are lowercased and deduplicated.",
+      inputSchema: {
+        courseId: z.string().uuid(),
+        studentId: z.string().uuid(),
+        gitEmails,
+      },
+      annotations: { ...write, destructiveHint: true, idempotentHint: true },
+    },
+    async ({ courseId, studentId, gitEmails }) => {
+      if (!(await hasCourseAccess(userId, courseId)))
+        return toolError(NOT_FOUND);
+      const student = await setStudentGitEmails(courseId, studentId, gitEmails);
+      if (!student) return toolError(NOT_FOUND);
+
+      revalidatePath(`/courses/${courseId}`);
+      return json(student);
+    }
+  );
+
+  server.registerTool(
+    "set_ignored_git_emails",
+    {
+      description:
+        "Replace the course's ignored Git emails (e.g. bots, lecturers); commits from them are not attributed to anyone. Current list: get_course.",
+      inputSchema: { courseId: z.string().uuid(), gitEmails },
+      annotations: { ...write, destructiveHint: true, idempotentHint: true },
+    },
+    async ({ courseId, gitEmails }) => {
+      if (!(await hasCourseAccess(userId, courseId)))
+        return toolError(NOT_FOUND);
+      const course = await setIgnoredGitEmails(courseId, gitEmails);
+      if (!course) return toolError(NOT_FOUND);
+
+      revalidatePath(`/courses/${courseId}`);
+      return json(course);
+    }
+  );
+
+  server.registerTool(
+    "update_grading_config",
+    {
+      description:
+        "Update a course's grading setup (current config: get_course). Each provided field replaces that part; omitted fields stay unchanged. Removing a category hides grades already given in it.",
+      inputSchema: { courseId: z.string().uuid(), ...gradingConfigPatch },
+      annotations: { ...write, destructiveHint: true, idempotentHint: true },
+    },
+    async ({
+      courseId,
+      categories,
+      gradeThresholds,
+      checkpointOverrides,
+      ungradedCheckpoints,
+    }) => {
+      if (!(await hasCourseAccess(userId, courseId)))
+        return toolError(NOT_FOUND);
+
+      const checkpointIds = await getCourseCheckpointIds(courseId);
+      const current = pruneStaleGradingReferences(
+        await getGradingConfig(courseId),
+        checkpointIds
+      );
+      const next: GradingConfig = {
+        categories:
+          categories?.map((c) => ({ ...c, id: c.id ?? crypto.randomUUID() })) ??
+          current.categories,
+        gradeThresholds: gradeThresholds
+          ? [...gradeThresholds].sort(
+              (a, b) => b.minPercentage - a.minPercentage
+            )
+          : current.gradeThresholds,
+        checkpointOverrides: checkpointOverrides ?? current.checkpointOverrides,
+        ungradedCheckpoints: ungradedCheckpoints
+          ? [...new Set(ungradedCheckpoints)]
+          : current.ungradedCheckpoints,
+      };
+
+      const error = validateGradingConfig(next, checkpointIds);
+      if (error) return toolError(error);
+
+      await setGradingConfig(courseId, next);
+      revalidatePath(`/courses/${courseId}`);
+      return json(next);
     }
   );
 
