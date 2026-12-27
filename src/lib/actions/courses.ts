@@ -12,6 +12,10 @@ import { auth } from "@/lib/auth";
 import { eq, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import {
+  getGradingConfig,
+  setGradingConfig as storeGradingConfig,
+} from "@/lib/course-setup";
 
 export async function createCourse(formData: FormData) {
   const session = await auth();
@@ -168,25 +172,8 @@ export async function removeIgnoredGithubUsername(
   revalidatePath(`/courses/${courseId}`);
 }
 
-async function getGradingConfig(courseId: string): Promise<GradingConfig> {
-  const [course] = await db
-    .select({ gradingConfig: courses.gradingConfig })
-    .from(courses)
-    .where(eq(courses.id, courseId));
-  return (
-    course?.gradingConfig ?? {
-      categories: [],
-      gradeThresholds: [],
-      checkpointOverrides: {},
-    }
-  );
-}
-
 async function setGradingConfig(courseId: string, config: GradingConfig) {
-  await db
-    .update(courses)
-    .set({ gradingConfig: config, updatedAt: new Date() })
-    .where(eq(courses.id, courseId));
+  await storeGradingConfig(courseId, config);
   revalidatePath(`/courses/${courseId}`);
 }
 
