@@ -107,15 +107,15 @@ Imprint is a SaaS platform that analyzes student contributions in Software Engin
 - simple-git is a mature, well-maintained wrapper around the git CLI.
 - For deeper analysis (lines changed per author, file-type breakdown), we parse git log output with custom logic.
 
-### Deployment: Vercel + managed services (production), Docker Compose (local dev)
+### Deployment: Container images (production), Docker Compose (local dev)
 
 **Why:**
 
-- **Production (Vercel):** Zero-config deployment for Next.js (built by the same team). Serverless functions for API routes, edge middleware for auth. Preview deployments per PR.
-  - Database: **Neon** (serverless Postgres, free tier, branching for dev/preview).
-  - Redis: **Upstash** (serverless Redis, pay-per-request, built-in BullMQ support).
+- **Production (containers):** The CI `publish-web` and `publish-worker` jobs (`.github/workflows/ci.yml`) build `Dockerfile` and `Dockerfile.worker` and push them to `ghcr.io/<org>/imprint` and `ghcr.io/<org>/imprint-worker` on every push to `main` and every `v*` tag. Tags are `main`, semver (`1.2.3` / `1.2`) and `sha-<sha>`. The web image runs database migrations on startup, then starts the Next.js standalone server.
+  - Database: any PostgreSQL 16 instance, configured via `DATABASE_URL`.
+  - Redis: any Redis instance (used by BullMQ), configured via `REDIS_URL`.
 - **Local development (Docker Compose):** Postgres + Redis + app in containers for easy contributor onboarding.
-- **Alternative considered:** Self-hosted on a VPS (Hetzner/Railway). Viable long-term for cost, but Vercel removes all DevOps overhead for an early-stage project. Can migrate later.
+- **Why containers:** The analysis worker is a long-running BullMQ process, which does not fit a serverless platform. Images run on any container host and keep production identical to the CI build.
 
 ### Future — AI Chatbot: Vercel AI SDK + OpenAI
 
