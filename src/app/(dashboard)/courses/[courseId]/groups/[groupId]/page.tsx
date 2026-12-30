@@ -10,8 +10,10 @@ import {
   students,
   repositories,
   checkpoints,
+  groupFiles,
+  users,
 } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import {
   addStudent,
@@ -41,6 +43,7 @@ import DeleteRounded from "@mui/icons-material/DeleteRounded";
 import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
 import ErrorRounded from "@mui/icons-material/ErrorRounded";
 import MembersTab from "./MembersTab";
+import FilesTab from "./FilesTab";
 
 function HealthCheck({
   pass,
@@ -77,6 +80,7 @@ const TABS = [
   { label: "Members", value: "members" },
   { label: "Repositories", value: "repositories" },
   { label: "Checkpoints", value: "checkpoints" },
+  { label: "Files", value: "files" },
   { label: "Settings", value: "settings" },
 ];
 
@@ -133,6 +137,24 @@ export default async function GroupDetailPage({
     .from(checkpoints)
     .where(eq(checkpoints.courseId, courseId))
     .orderBy(checkpoints.createdAt);
+
+  const fileList =
+    tab === "files"
+      ? await db
+          .select({
+            id: groupFiles.id,
+            filename: groupFiles.filename,
+            contentType: groupFiles.contentType,
+            size: groupFiles.size,
+            createdAt: groupFiles.createdAt,
+            uploaderName: users.name,
+            uploaderEmail: users.email,
+          })
+          .from(groupFiles)
+          .leftJoin(users, eq(users.id, groupFiles.uploadedBy))
+          .where(eq(groupFiles.groupId, groupId))
+          .orderBy(desc(groupFiles.createdAt))
+      : [];
 
   const addStudentWithIds = addStudent.bind(null, groupId, courseId);
   const addRepoWithIds = addRepository.bind(null, groupId, courseId);
@@ -301,6 +323,18 @@ export default async function GroupDetailPage({
         </Box>
       )}
 
+      {/* Files tab */}
+      {tab === "files" && (
+        <FilesTab
+          groupId={groupId}
+          files={fileList.map(({ uploaderEmail, createdAt, ...f }) => ({
+            ...f,
+            uploaderName: f.uploaderName ?? uploaderEmail,
+            uploadedAt: createdAt.toLocaleString(),
+          }))}
+        />
+      )}
+
       {/* Settings tab */}
       {tab === "settings" && (
         <Box sx={{ maxWidth: 600 }}>
@@ -339,7 +373,8 @@ export default async function GroupDetailPage({
                 Danger zone
               </Typography>
               <Typography variant="body2" sx={{ mb: 2 }}>
-                Deleting this group will remove all students and repositories
+                Deleting this group will remove all students, repositories and
+                files
               </Typography>
               <ConfirmDeleteButton
                 title="Delete group"

@@ -7,6 +7,8 @@ import {
   jsonb,
   real,
   unique,
+  index,
+  customType,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
@@ -300,3 +302,30 @@ export const apiTokens = pgTable("api_tokens", {
   lastUsedAt: timestamp("last_used_at", { mode: "date" }),
   createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
 });
+
+const bytea = customType<{ data: Buffer }>({
+  dataType: () => "bytea",
+});
+
+/**
+ * Files lecturers attach to a student group (e.g. submitted reports). Contents
+ * live in Postgres because the self-hosted deployment has no object storage.
+ */
+export const groupFiles = pgTable(
+  "group_files",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    groupId: uuid("group_id")
+      .references(() => studentGroups.id, { onDelete: "cascade" })
+      .notNull(),
+    filename: text("filename").notNull(),
+    contentType: text("content_type").notNull(),
+    size: integer("size").notNull(),
+    data: bytea("data").notNull(),
+    uploadedBy: uuid("uploaded_by").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (t) => [index("group_files_group_id_idx").on(t.groupId)]
+);
