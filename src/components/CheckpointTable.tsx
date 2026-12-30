@@ -63,10 +63,10 @@ export default function CheckpointTable({
         <TableHead>
           <TableRow>
             <TableCell>Name</TableCell>
-            {gitRef && <TableCell>Git Ref</TableCell>}
+            {gitRef && <TableCell>Git ref</TableCell>}
             <TableCell>Status</TableCell>
-            {startDate && <TableCell>Start Date</TableCell>}
-            {endDate && <TableCell>End Date</TableCell>}
+            {startDate && <TableCell>Start date</TableCell>}
+            {endDate && <TableCell>End date</TableCell>}
             {showActions && <TableCell>Actions</TableCell>}
           </TableRow>
         </TableHead>

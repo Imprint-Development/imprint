@@ -48,7 +48,7 @@ export const surfacesCustomizations: Components<Theme> = {
       root: ({ theme }) => ({
         padding: 16,
         gap: 16,
-        transition: "all 100ms ease",
+        transition: "background-color 100ms ease, border-color 100ms ease",
         backgroundColor: gray[50],
         borderRadius: (theme.vars || theme).shape.borderRadius,
         border: `1px solid ${(theme.vars || theme).palette.divider}`,

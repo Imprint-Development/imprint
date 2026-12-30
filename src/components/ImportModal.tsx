@@ -146,7 +146,7 @@ export default function ImportModal({
           justifyContent: "space-between",
         }}
       >
-        Import Students from CSV
+        Import students from CSV
         <IconButton size="small" onClick={handleClose} disabled={importing}>
           <CloseRounded fontSize="small" />
         </IconButton>
@@ -235,8 +235,8 @@ export default function ImportModal({
                     <TableHead>
                       <TableRow>
                         <TableCell>Group</TableCell>
-                        <TableCell>First Name</TableCell>
-                        <TableCell>Last Name</TableCell>
+                        <TableCell>First name</TableCell>
+                        <TableCell>Last name</TableCell>
                         <TableCell>Email</TableCell>
                       </TableRow>
                     </TableHead>

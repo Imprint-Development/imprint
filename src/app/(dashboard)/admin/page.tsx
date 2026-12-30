@@ -20,7 +20,7 @@ import PrivateModeToggle from "./PrivateModeToggle";
 
 const TABS = [
   { label: "Users", value: "users" },
-  { label: "Worker Runs", value: "runs" },
+  { label: "Worker runs", value: "runs" },
   { label: "Settings", value: "settings" },
 ];
 
@@ -140,7 +140,7 @@ export default async function AdminPage({
         Admin
       </Typography>
       <Typography variant="body2" sx={{ mb: 3, color: "text.secondary" }}>
-        System overview — visible to admins only.
+        System overview — visible to admins only
       </Typography>
 
       <TabNav tabs={TABS} defaultTab="users" />

@@ -33,17 +33,19 @@ const theme = createTheme({
     ...feedbackCustomizations,
     ...navigationCustomizations,
     ...surfacesCustomizations,
+    MuiCssBaseline: {
+      styleOverrides: { body: { fontVariantNumeric: "tabular-nums" } },
+    },
     MuiTableCell: {
       styleOverrides: {
         root: {
           padding: "8px 12px",
         },
-        head: {
-          fontWeight: 600,
-          fontSize: "0.75rem",
-          textTransform: "uppercase" as const,
-          letterSpacing: "0.05em",
-        },
+        head: ({ theme }) => ({
+          fontWeight: 500,
+          fontSize: "0.8125rem",
+          color: (theme.vars || theme).palette.text.secondary,
+        }),
       },
     },
     MuiTableRow: {

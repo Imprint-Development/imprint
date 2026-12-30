@@ -51,7 +51,7 @@ const TABS: TabConfig[] = [
   { label: "Contributions", requiredPipeline: "contributions" },
   { label: "Files", requiredPipeline: "contributions" },
   { label: "Review", requiredPipeline: "review" },
-  { label: "AI Chat", requiredPipeline: null },
+  { label: "AI chat", requiredPipeline: null },
 ];
 
 function shortRepoLabel(url: string): string {
@@ -171,7 +171,7 @@ function ContributionsTab({
       <Card variant="outlined" sx={{ mb: 3 }}>
         <CardContent>
           <Typography variant="subtitle2" gutterBottom>
-            Contribution Breakdown
+            Contribution breakdown
           </Typography>
           <BarChart
             borderRadius={6}
@@ -188,25 +188,25 @@ function ContributionsTab({
             series={[
               {
                 id: "code-added",
-                label: "Code Added",
+                label: "Code added",
                 data: rows.map((r) => r.codeMetrics.linesAdded ?? 0),
                 stack: "added",
               },
               {
                 id: "test-added",
-                label: "Test Added",
+                label: "Test added",
                 data: rows.map((r) => r.testMetrics.linesAdded ?? 0),
                 stack: "added",
               },
               {
                 id: "code-removed",
-                label: "Code Removed",
+                label: "Code removed",
                 data: rows.map((r) => r.codeMetrics.linesRemoved ?? 0),
                 stack: "removed",
               },
               {
                 id: "test-removed",
-                label: "Test Removed",
+                label: "Test removed",
                 data: rows.map((r) => r.testMetrics.linesRemoved ?? 0),
                 stack: "removed",
               },
@@ -231,11 +231,11 @@ function ContributionsTab({
             <TableRow>
               <TableCell>Student</TableCell>
               <TableCell align="right">Commits</TableCell>
-              <TableCell align="right">Code Added</TableCell>
-              <TableCell align="right">Code Removed</TableCell>
-              <TableCell align="right">Test Added</TableCell>
-              <TableCell align="right">Test Removed</TableCell>
-              <TableCell align="right">Files Changed</TableCell>
+              <TableCell align="right">Code added</TableCell>
+              <TableCell align="right">Code removed</TableCell>
+              <TableCell align="right">Test added</TableCell>
+              <TableCell align="right">Test removed</TableCell>
+              <TableCell align="right">Files changed</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -294,7 +294,7 @@ function FilesTab({ rows }: { rows: AnalysisRow[] }) {
       <Card variant="outlined" sx={{ mb: 3 }}>
         <CardContent>
           <Typography variant="subtitle2" gutterBottom>
-            Files Changed per Student
+            Files changed per student
           </Typography>
           <BarChart
             borderRadius={6}
@@ -311,12 +311,12 @@ function FilesTab({ rows }: { rows: AnalysisRow[] }) {
             series={[
               {
                 id: "code-files",
-                label: "Code Files",
+                label: "Code files",
                 data: sorted.map((d) => d.codeFiles),
               },
               {
                 id: "test-files",
-                label: "Test Files",
+                label: "Test files",
                 data: sorted.map((d) => d.testFiles),
               },
             ]}
@@ -339,8 +339,8 @@ function FilesTab({ rows }: { rows: AnalysisRow[] }) {
           <TableHead>
             <TableRow>
               <TableCell>Student</TableCell>
-              <TableCell align="right">Code Files</TableCell>
-              <TableCell align="right">Test Files</TableCell>
+              <TableCell align="right">Code files</TableCell>
+              <TableCell align="right">Test files</TableCell>
               <TableCell align="right">Total</TableCell>
             </TableRow>
           </TableHead>
@@ -437,19 +437,19 @@ function ReviewTab({
                   },
                   {
                     id: "changes",
-                    label: "Changes Requested",
+                    label: "Changes requested",
                     data: rows.map(
                       (r) => r.reviewMetrics.changesRequested ?? 0
                     ),
                   },
                   {
                     id: "review-comments",
-                    label: "Review Comments",
+                    label: "Review comments",
                     data: rows.map((r) => r.reviewMetrics.reviewComments ?? 0),
                   },
                   {
                     id: "issue-comments",
-                    label: "Issue Comments",
+                    label: "Issue comments",
                     data: rows.map((r) => r.reviewMetrics.issueComments ?? 0),
                   },
                 ]}
@@ -474,9 +474,9 @@ function ReviewTab({
                   <TableCell>Student</TableCell>
                   <TableCell align="right">PRs Reviewed</TableCell>
                   <TableCell align="right">Approvals</TableCell>
-                  <TableCell align="right">Changes Requested</TableCell>
-                  <TableCell align="right">Review Comments</TableCell>
-                  <TableCell align="right">Issue Comments</TableCell>
+                  <TableCell align="right">Changes requested</TableCell>
+                  <TableCell align="right">Review comments</TableCell>
+                  <TableCell align="right">Issue comments</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -534,7 +534,7 @@ function AiChatTab() {
     <Card variant="outlined">
       <CardContent>
         <Typography variant="subtitle2" gutterBottom>
-          AI Analysis Chat
+          AI analysis chat
         </Typography>
         <Alert severity="info" sx={{ mb: 2 }}>
           This feature is under development. In the future you will be able to
@@ -640,7 +640,7 @@ export function GroupAnalysisClient({
           label="Repository"
           onChange={(e) => setSelectedRepo(e.target.value)}
         >
-          <MenuItem value="all">All Repositories</MenuItem>
+          <MenuItem value="all">All repositories</MenuItem>
           {repos.map((repo) => (
             <MenuItem key={repo.id} value={repo.id}>
               {shortRepoLabel(repo.url)}

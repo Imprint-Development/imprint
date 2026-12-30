@@ -54,7 +54,7 @@ export default async function CheckpointsPage({
           href={`/courses/${courseId}/checkpoints/new`}
           startIcon={<Add />}
         >
-          Create Checkpoint
+          Create checkpoint
         </ButtonLink>
       </Box>
 

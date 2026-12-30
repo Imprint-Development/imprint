@@ -181,7 +181,7 @@ export default async function CourseDashboardPage({
     { label: "Repositories", value: allRepos.length },
     { label: "Checkpoints", value: allCheckpoints.length },
     { label: "Complete", value: checkpointsByStatus.complete },
-    { label: "Active Analyses", value: checkpointsByStatus.analyzing },
+    { label: "Active analyses", value: checkpointsByStatus.analyzing },
   ];
 
   return (
@@ -246,7 +246,7 @@ export default async function CourseDashboardPage({
             <Card variant="outlined" sx={{ mb: 4 }}>
               <CardContent>
                 <Typography variant="h6" sx={{ mb: 0.5 }}>
-                  Aggregated Analysis Metrics
+                  Aggregated analysis metrics
                 </Typography>
                 <Typography
                   variant="caption"
@@ -266,23 +266,23 @@ export default async function CourseDashboardPage({
                   }}
                 >
                   {[
-                    { label: "Total Commits", value: codeAgg.commits },
-                    { label: "Code Lines Added", value: codeAgg.linesAdded },
+                    { label: "Total commits", value: codeAgg.commits },
+                    { label: "Code lines added", value: codeAgg.linesAdded },
                     {
-                      label: "Code Lines Removed",
+                      label: "Code lines removed",
                       value: codeAgg.linesRemoved,
                     },
                     {
-                      label: "Code Files Changed",
+                      label: "Code files changed",
                       value: codeAgg.filesChanged,
                     },
-                    { label: "Test Lines Added", value: testAgg.linesAdded },
+                    { label: "Test lines added", value: testAgg.linesAdded },
                     {
-                      label: "Test Lines Removed",
+                      label: "Test lines removed",
                       value: testAgg.linesRemoved,
                     },
                     {
-                      label: "Test Files Changed",
+                      label: "Test files changed",
                       value: testAgg.filesChanged,
                     },
                   ].map((m) => (

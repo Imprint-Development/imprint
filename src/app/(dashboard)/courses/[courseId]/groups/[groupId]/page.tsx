@@ -160,7 +160,7 @@ export default async function GroupDetailPage({
           <Card variant="outlined" sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 2 }}>
-                Group Info
+                Group info
               </Typography>
               <Stack spacing={1}>
                 <Typography variant="body2">
@@ -182,7 +182,7 @@ export default async function GroupDetailPage({
           <Card variant="outlined">
             <CardContent>
               <Typography variant="h6" sx={{ mb: 2 }}>
-                Health Checks
+                Health checks
               </Typography>
               <Stack spacing={1.5}>
                 <HealthCheck
@@ -271,7 +271,7 @@ export default async function GroupDetailPage({
                 sx={{ flex: 1, maxWidth: 500 }}
               />
               <Button type="submit" size="small" variant="contained">
-                Add Repository
+                Add repository
               </Button>
             </Stack>
           </form>
@@ -282,11 +282,11 @@ export default async function GroupDetailPage({
       {tab === "checkpoints" && (
         <Box>
           <Typography variant="h6" sx={{ mb: 2 }}>
-            Checkpoint Analyses
+            Checkpoint analyses
           </Typography>
           {courseCheckpoints.length === 0 ? (
             <Typography variant="body2" color="text.secondary">
-              No checkpoints yet.
+              No checkpoints yet
             </Typography>
           ) : (
             <CheckpointTable
@@ -307,12 +307,12 @@ export default async function GroupDetailPage({
           <Card variant="outlined" sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 2 }}>
-                Rename Group
+                Rename group
               </Typography>
               <form action={renameGroupWithIds}>
                 <Stack direction="row" spacing={1}>
                   <FormControl required sx={{ flex: 1 }}>
-                    <FormLabel>Group Name</FormLabel>
+                    <FormLabel>Group name</FormLabel>
                     <TextField
                       name="name"
                       defaultValue={group.name}
@@ -336,16 +336,16 @@ export default async function GroupDetailPage({
           <Card variant="outlined" sx={{ borderColor: "error.main" }}>
             <CardContent>
               <Typography variant="h6" color="error" sx={{ mb: 1 }}>
-                Danger Zone
+                Danger zone
               </Typography>
               <Typography variant="body2" sx={{ mb: 2 }}>
-                Deleting this group will remove all students and repositories.
+                Deleting this group will remove all students and repositories
               </Typography>
               <ConfirmDeleteButton
-                title="Delete Group"
+                title="Delete group"
                 description={`Are you sure you want to delete "${group.name}"? This will permanently remove all ${studentList.length} student${studentList.length !== 1 ? "s" : ""} and ${repoList.length} repositor${repoList.length !== 1 ? "ies" : "y"} in this group. This action cannot be undone.`}
                 action={deleteGroupWithIds}
-                buttonLabel="Delete Group"
+                buttonLabel="Delete group"
               />
             </CardContent>
           </Card>

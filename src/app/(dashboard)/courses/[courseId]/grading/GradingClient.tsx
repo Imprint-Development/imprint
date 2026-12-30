@@ -347,14 +347,10 @@ export default function GradingClient({
           <TableHead>
             {/* Row 1: category group headers */}
             <TableRow>
-              <TableCell rowSpan={2} sx={{ fontWeight: 700 }}>
-                Student
-              </TableCell>
-              <TableCell rowSpan={2} sx={{ fontWeight: 700 }}>
-                Group
-              </TableCell>
+              <TableCell rowSpan={2}>Student</TableCell>
+              <TableCell rowSpan={2}>Group</TableCell>
               {standaloneCategories.map((cat) => (
-                <TableCell key={cat.id} rowSpan={2} sx={{ fontWeight: 700 }}>
+                <TableCell key={cat.id} rowSpan={2}>
                   {cat.name}
                   <Typography
                     component="span"
@@ -371,7 +367,6 @@ export default function GradingClient({
                     key={cp.id}
                     colSpan={perCpColSpan}
                     sx={{
-                      fontWeight: 700,
                       borderLeft: "1px solid",
                       borderColor: "divider",
                     }}
@@ -382,7 +377,6 @@ export default function GradingClient({
               <TableCell
                 rowSpan={2}
                 sx={{
-                  fontWeight: 700,
                   borderLeft: perCpColSpan > 0 ? "1px solid" : undefined,
                   borderColor: "divider",
                 }}
@@ -393,7 +387,6 @@ export default function GradingClient({
                 <TableCell
                   rowSpan={2}
                   sx={{
-                    fontWeight: 700,
                     borderLeft: "1px solid",
                     borderColor: "divider",
                   }}

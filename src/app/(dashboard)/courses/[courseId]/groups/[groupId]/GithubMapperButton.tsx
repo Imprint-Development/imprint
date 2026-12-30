@@ -115,7 +115,7 @@ export default function GithubMapperButton({ groupId, courseId }: Props) {
         startIcon={<GitHubIcon />}
         onClick={handleOpen}
       >
-        Map GitHub Users
+        Map GitHub users
       </Button>
 
       <Dialog
@@ -268,7 +268,7 @@ export default function GithubMapperButton({ groupId, courseId }: Props) {
             disabled={saving || loading || !!error || contributors.length === 0}
             startIcon={saving ? <CircularProgress size={14} /> : null}
           >
-            {saving ? "Saving…" : "Save Mappings"}
+            {saving ? "Saving…" : "Save mappings"}
           </Button>
         </DialogActions>
       </Dialog>

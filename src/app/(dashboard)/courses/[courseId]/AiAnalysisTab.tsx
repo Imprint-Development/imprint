@@ -93,7 +93,7 @@ export default function AiAnalysisTab({
       <Card variant="outlined" sx={{ mb: 3 }}>
         <CardContent>
           <Typography variant="h6" sx={{ mb: 0.5 }}>
-            AI Analysis
+            AI analysis
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             When enabled, an <strong>AI Report</strong> pipeline becomes
@@ -195,7 +195,7 @@ export default function AiAnalysisTab({
             </FormControl>
 
             <FormControl>
-              <FormLabel>System Prompt</FormLabel>
+              <FormLabel>System prompt</FormLabel>
               <TextField
                 multiline
                 minRows={8}
@@ -240,7 +240,7 @@ export default function AiAnalysisTab({
 
           {saved && (
             <Alert severity="success" sx={{ mb: 2 }}>
-              Configuration saved.
+              Configuration saved
             </Alert>
           )}
           {error && (
@@ -254,7 +254,7 @@ export default function AiAnalysisTab({
             onClick={handleSave}
             disabled={noneAvailable}
           >
-            {isPending ? "Saving…" : "Save Configuration"}
+            {isPending ? "Saving…" : "Save configuration"}
           </Button>
         </CardContent>
       </Card>

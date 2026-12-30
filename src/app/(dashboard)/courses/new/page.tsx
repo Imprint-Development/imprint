@@ -29,7 +29,7 @@ export default async function NewCoursePage() {
       </Breadcrumbs>
 
       <Typography variant="h5" sx={{ mb: 3 }}>
-        Create Course
+        Create course
       </Typography>
 
       <Card variant="outlined">
@@ -37,7 +37,7 @@ export default async function NewCoursePage() {
           <form action={createCourse}>
             <Stack spacing={2}>
               <FormControl required>
-                <FormLabel>Course Name</FormLabel>
+                <FormLabel>Course name</FormLabel>
                 <TextField
                   name="name"
                   placeholder="e.g. Software Engineering"
@@ -55,7 +55,7 @@ export default async function NewCoursePage() {
                 />
               </FormControl>
               <Button type="submit" variant="contained">
-                Create Course
+                Create course
               </Button>
             </Stack>
           </form>

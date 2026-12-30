@@ -30,7 +30,7 @@ export default function GroupAnalysisLogs({
   return (
     <>
       <Button size="small" variant="outlined" onClick={() => setOpen(true)}>
-        View Logs
+        View logs
       </Button>
 
       <Dialog
