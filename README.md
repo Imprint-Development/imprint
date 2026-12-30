@@ -61,4 +61,4 @@ Imprint serves a [Model Context Protocol](https://modelcontextprotocol.io) endpo
      --header "Authorization: Bearer imp_..."
    ```
 
-Read tools: `list_courses`, `get_course`, `get_checkpoint_analysis`, `get_ai_reports`, `get_grades`. Write tools: `create_checkpoint`, `trigger_analysis`, `save_grades` (validated against the course's grading config, like the grading UI). Revoke a token on the same page to cut off access immediately.
+Read tools: `list_courses`, `get_course`, `get_checkpoint_analysis`, `get_ai_reports`, `get_grades`. Write tools: `create_checkpoint`, `trigger_analysis`, `save_grades` (validated against the course's grading config, like the grading UI). Course setup tools: `add_repository`, `update_repository`, `remove_repository` (https URLs only), `set_student_git_emails`, `set_ignored_git_emails` and `update_grading_config` (categories, grade thresholds, per-checkpoint max points and excluded checkpoints). Revoke a token on the same page to cut off access immediately.

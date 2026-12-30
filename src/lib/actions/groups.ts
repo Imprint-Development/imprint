@@ -1,16 +1,15 @@
 "use server";
 
 import { db } from "@/lib/db";
-import {
-  studentGroups,
-  students,
-  repositories,
-  courseCollaborators,
-} from "@/lib/db/schema";
+import { studentGroups, students, courseCollaborators } from "@/lib/db/schema";
 import { auth } from "@/lib/auth";
 import { eq, and, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import {
+  addRepository as addCourseRepository,
+  removeRepository as removeCourseRepository,
+} from "@/lib/course-setup";
 
 async function verifyCollaborator(courseId: string) {
   const session = await auth();
@@ -102,7 +101,8 @@ export async function addRepository(
 
   const url = formData.get("url") as string;
 
-  await db.insert(repositories).values({ url, groupId });
+  if (!(await addCourseRepository(courseId, groupId, url)))
+    throw new Error("Group not found in this course");
 
   revalidatePath(`/courses/${courseId}/groups/${groupId}`);
 }
@@ -110,7 +110,7 @@ export async function addRepository(
 export async function removeRepository(repositoryId: string, courseId: string) {
   await verifyCollaborator(courseId);
 
-  await db.delete(repositories).where(eq(repositories.id, repositoryId));
+  await removeCourseRepository(courseId, repositoryId);
 
   revalidatePath(`/courses/${courseId}`);
 }
